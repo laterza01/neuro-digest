@@ -1,592 +1,423 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>NeuroDigest — The neurology literature, distilled.</title>
-  <meta name="description" content="A weekly synthesis of peer-reviewed neurology — written for clinicians. Every Monday morning, in your inbox.">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuroDigest — The neurology literature, distilled.</title>
+<meta name="description" content="A weekly synthesis of peer-reviewed neurology — written for clinicians. Every Monday morning, in your inbox.">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0e1022; --navy:#1a1a2e; --red:#c0392b; --red-hi:#d8483a;
+  --paper:#fff; --mist:#f3f4f8; --line:rgba(26,26,46,.1);
+  --text:#1a1a2e; --muted:#5c5f75;
+  /* one colour per topic, used everywhere on the page */
+  --stroke:#ff5d4f; --epilepsy:#ffae1f; --sleep:#8d7cff; --ms:#14bfae;
+  --als:#3fbf6b; --dementia:#e862ad; --genetics:#38a2ff;
+  --parkinson:#ff8636; --headache:#b66dff; --oncology:#7f93ff;
+  --serif:ui-serif,"Iowan Old Style","Palatino Linotype",Charter,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--genetics);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:600}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.h2{font-size:clamp(32px,4.4vw,52px);line-height:1.08;letter-spacing:-.022em}
+.kicker{font-size:14px;font-weight:600;color:var(--red);margin-bottom:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
 
-    :root {
-      --navy:  #1a1a2e;
-      --red:   #c0392b;
-      --body:  #444;
-      --light: #f7f7f5;
-      --serif: Georgia, 'Times New Roman', serif;
-      --sans:  -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-    }
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;height:64px;color:var(--text);transition:background .4s var(--ease),color .4s var(--ease),box-shadow .4s var(--ease)}
+nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--serif);font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.logo::before{content:"";width:4px;height:20px;background:var(--red)}
+.links{display:flex;align-items:center;gap:32px;font-size:14px}
+.links a{text-decoration:none;opacity:.78;transition:opacity .2s}
+.links a:hover{opacity:1}
+.links a.nav-cta{opacity:1;background:var(--red);color:#fff;padding:8px 16px;border-radius:99px;font-weight:600}
+nav.solid{background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);color:var(--text);box-shadow:0 1px 0 var(--line)}
 
-    html { scroll-behavior: smooth; }
-    body { font-family: var(--sans); color: var(--body); background: #fff; }
+/* hero */
+.hero{position:relative;background:#fbf8f4;color:var(--text);min-height:100svh;display:flex;align-items:center;padding:112px 0 176px;overflow:hidden}
+.traces{position:absolute;left:0;right:0;bottom:0;width:100%;height:240px;pointer-events:none}
+.traces path{fill:none;stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s var(--ease) forwards;vector-effect:non-scaling-stroke}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;width:100%}
+.hero .traces{height:168px}
+.hero .sub{color:var(--muted)}
+.hero form.signup{box-shadow:0 0 0 1px var(--line),0 18px 40px -24px rgba(26,26,46,.35)}
+.hero form.signup:focus-within{box-shadow:0 0 0 3px rgba(56,162,255,.55),0 18px 40px -24px rgba(26,26,46,.35)}
+.hero .note{color:var(--muted)}
+.hero .note.ok{color:#17743f}.hero .note.err{color:var(--red)}
+h1{font-size:clamp(44px,6vw,76px);line-height:1.02;letter-spacing:-.03em;margin-bottom:24px}
+.word{position:relative;display:inline-block}
+.word svg{position:absolute;left:0;bottom:-.2em;width:100%;height:.34em;overflow:visible}
+.word path{fill:none;stroke:var(--stroke);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s .7s var(--ease) forwards;vector-effect:non-scaling-stroke}
+.sub{font-size:18px;line-height:1.65;color:#bfc2d6;max-width:520px;margin-bottom:32px}
+form.signup{display:flex;gap:8px;max-width:500px;background:#fff;border-radius:14px;padding:6px;box-shadow:0 20px 50px -20px rgba(0,0,0,.55)}
+.signup input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;padding:0 14px;color:var(--text);outline:0}
+.signup:focus-within{box-shadow:0 0 0 3px rgba(56,162,255,.55),0 20px 50px -20px rgba(0,0,0,.55)}
+.signup button{border:0;cursor:pointer;background:var(--red);color:#fff;font:inherit;font-size:15px;font-weight:600;padding:13px 20px;border-radius:9px;white-space:nowrap;transition:background .2s,transform .2s var(--ease)}
+.signup button:hover{background:var(--red-hi);transform:translateY(-1px)}
+.signup button:disabled{opacity:.6;cursor:default}
+.note{font-size:13px;color:#8e91ab;margin-top:14px;max-width:500px;line-height:1.55}
+.note.ok{color:#5fe08f}.note.err{color:#ff8d80}
+.proof{list-style:none;display:grid;grid-template-columns:repeat(2,max-content);gap:10px 32px;margin-top:32px;font-size:14px;color:var(--text)}
+.proof li{display:flex;align-items:center;gap:10px}
 
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(255,255,255,.95); backdrop-filter: blur(6px);
-      border-bottom: 1px solid #e8e8e4;
-      padding: 0 24px;
-      display: flex; align-items: center; justify-content: space-between;
-      height: 56px;
-    }
-    .nav-logo {
-      font-family: var(--serif); font-size: 18px; font-weight: 700;
-      color: var(--navy); text-decoration: none; letter-spacing: -.3px;
-    }
-    .nav-links { display: flex; gap: 28px; }
-    .nav-links a {
-      font-size: 13px; color: #777; text-decoration: none;
-      letter-spacing: .2px;
-    }
-    .nav-links a:hover { color: var(--navy); }
+/* hero issue */
+.stage3d{perspective:1600px}
+.issue{background:#fff;color:var(--text);border-radius:18px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(26,26,46,.42),0 0 0 1px var(--line);transform:rotateY(-13deg) rotateX(5deg);transform-origin:50% 50%;will-change:transform}
+.issue-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.issue-head b{font-family:var(--serif);font-size:19px}
+.issue-head span{font-size:13px;color:var(--muted)}
+.item{padding:16px 24px;border-bottom:1px solid var(--line);animation:rise .9s var(--ease) both}
+.item:nth-child(2){animation-delay:.35s}.item:nth-child(3){animation-delay:.5s}.item:nth-child(4){animation-delay:.65s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.tag-line{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.item p{font-family:var(--serif);font-size:17px;line-height:1.35}
+.action{background:var(--navy);color:#fff;padding:18px 24px 22px;border-left:5px solid var(--red)}
+.action small{display:block;font-size:12px;font-weight:600;color:#ff8d80;margin-bottom:6px}
+.action p{font-family:var(--serif);font-size:17px;line-height:1.4}
 
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh;
-      display: flex; align-items: center; justify-content: center;
-      background: var(--light);
-      padding: 96px 24px 80px;
-    }
-    .hero-inner { max-width: 680px; width: 100%; text-align: center; }
+/* how: pinned distillation */
+.how{height:420vh;background:var(--mist);position:relative}
+.pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding-top:64px;overflow:hidden}
+.how-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:48px;width:100%;align-items:center}
+.steps{list-style:none;margin-top:32px}
+.steps li{position:relative;padding:0 0 20px 24px;opacity:.38;transition:opacity .5s var(--ease)}
+.steps li::before{content:"";position:absolute;left:0;top:4px;bottom:8px;width:3px;border-radius:3px;background:var(--line);transition:background .5s}
+.steps li.on{opacity:1}
+.steps li.on::before{background:var(--red)}
+.steps h3{font-size:19px;margin-bottom:4px}
+.steps p{font-size:14px;line-height:1.55;color:var(--muted)}
+.field{position:relative;height:min(600px,calc(100svh - 160px))}
+.counter{position:absolute;top:-28px;right:0;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);display:flex;align-items:center;gap:8px;padding:0 10px;background:#fff;border-radius:6px;box-shadow:0 1px 2px rgba(14,16,34,.08),0 6px 16px -10px rgba(14,16,34,.25);transform-origin:0 0;z-index:2;will-change:transform;overflow:hidden}
+.chip::after{content:"";position:absolute;inset:0;background:var(--c);opacity:var(--solid,0)}
+.chip span{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:var(--txt,1)}
+.chip i{opacity:var(--txt,1)}
+.group-label{position:absolute;left:0;top:0;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px;opacity:0;white-space:nowrap}
+.mail{position:absolute;left:50%;top:50%;width:min(480px,100%);transform:translate(-50%,-50%);background:#fff;border-radius:18px;box-shadow:0 40px 80px -40px rgba(14,16,34,.45);opacity:0;z-index:1;overflow:hidden}
+.mail-head{padding:18px 24px;border-bottom:1px solid var(--line);opacity:0}
+.mail-head b{display:block;font-family:var(--serif);font-size:18px}
+.mail-head span{font-size:12px;color:var(--muted)}
+.rows{padding:14px 24px 6px}
+.row{display:grid;grid-template-columns:128px 1fr;align-items:center;height:30px;font-size:12px;font-weight:600}
+.bar{height:8px;border-radius:8px}
+.mail .action{margin-top:8px}
 
-    .hero-eyebrow {
-      display: inline-block;
-      font-size: 11px; font-weight: 700; letter-spacing: 1.8px;
-      text-transform: uppercase; color: var(--red);
-      margin-bottom: 20px;
-    }
+/* topics */
+.topics{padding:128px 0}
+.topics header{max-width:640px;margin-bottom:56px}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.cell{grid-column:span 4;position:relative;border-radius:20px;padding:28px;background:var(--mist);overflow:hidden;isolation:isolate;transition:transform .5s var(--ease)}
+.cell::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(420px circle at var(--mx,100%) var(--my,0%),color-mix(in srgb,var(--c) 24%,transparent),transparent 62%);opacity:.55;transition:opacity .4s}
+.cell:hover{transform:translateY(-4px)}
+.cell:hover::before{opacity:1}
+.cell.wide{grid-column:span 6;min-height:232px}
+.cell .tag-line{font-size:13px;margin-bottom:40px}
+.cell h3{font-size:21px;line-height:1.25;margin-bottom:10px;letter-spacing:-.01em}
+.cell.wide h3{font-size:28px}
+.cell p{font-size:14px;line-height:1.6;color:var(--muted);max-width:460px}
+.guide{grid-column:1/-1;border-radius:20px;background:var(--navy);color:#fff;padding:40px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+.guide small{font-size:13px;font-weight:600;color:#f2c14e}
+.guide h3{font-size:28px;line-height:1.2;margin:10px 0 12px}
+.guide p{font-size:15px;line-height:1.65;color:#bfc2d6}
+.societies{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.societies span{border:1px solid rgba(242,193,78,.4);border-radius:12px;padding:18px;text-align:center;font-family:var(--serif);font-size:19px;color:#f7dc96}
 
-    h1 {
-      font-family: var(--serif);
-      font-size: clamp(36px, 6vw, 56px);
-      font-weight: 700; line-height: 1.15;
-      color: var(--navy); margin-bottom: 20px;
-      letter-spacing: -.5px;
-    }
+/* who */
+.who{background:var(--ink);color:#fff;padding:144px 0}
+.who .kicker{color:#ff8d80}
+.who h2{margin-bottom:48px;font-size:clamp(24px,2.6vw,30px);color:#bfc2d6}
+.statement{font-family:var(--serif);font-size:clamp(30px,4.4vw,54px);line-height:1.22;letter-spacing:-.02em;max-width:960px}
+.statement span{opacity:.16;transition:opacity .35s linear}
+.statement span.lit{opacity:1}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:48px}
+.pills span{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:9px 16px;font-size:14px;color:#d7d9e8}
 
-    .hero-sub {
-      font-size: 18px; line-height: 1.65; color: #666;
-      max-width: 520px; margin: 0 auto 40px;
-    }
+/* sample */
+.sample{padding:128px 0;background:var(--mist)}
+.sample header{margin-bottom:56px}
+.sample header p.lead{margin-top:14px;color:var(--muted);font-size:16px}
+.finding{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;background:#fff;border-radius:24px;padding:48px;margin-bottom:16px;box-shadow:0 30px 60px -45px rgba(14,16,34,.4)}
+.finding h3{font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-.02em;margin-bottom:16px}
+.finding p{font-size:15px;line-height:1.7;color:var(--muted);margin-bottom:16px}
+.finding p.take{color:var(--text);font-family:var(--serif);font-size:18px;line-height:1.45;border-left:4px solid var(--c);padding-left:16px}
+.src{font-size:13px;color:var(--muted)}
+.seizures{display:grid;grid-template-columns:repeat(15,1fr);gap:7px}
+.seizures i{aspect-ratio:1;border-radius:50%;background:var(--epilepsy);box-shadow:inset 0 0 0 2px var(--epilepsy);transition:background .5s var(--ease),box-shadow .5s,transform .5s var(--ease);transition-delay:var(--d)}
+.seen .seizures i.miss{background:transparent;box-shadow:inset 0 0 0 1.5px #c3c5d3;transform:scale(.82)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;font-size:13px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend .ring{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #c3c5d3}
+.big{font-family:var(--serif);font-size:clamp(72px,10vw,128px);line-height:1;letter-spacing:-.04em;color:var(--text);font-variant-numeric:tabular-nums}
+.big-cap{font-size:14px;color:var(--muted);margin:10px 0 28px;max-width:360px;line-height:1.5}
+.meter{display:grid;grid-template-columns:104px 1fr 52px;align-items:center;gap:12px;font-size:13px;color:var(--muted);margin-top:10px;font-variant-numeric:tabular-nums}
+.meter div{height:10px;border-radius:10px;background:var(--mist);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:10px;background:var(--als);width:var(--w);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s var(--ease)}
+.seen .meter i{transform:scaleX(1)}
 
-    /* ── FORM ── */
-    .subscribe-form {
-      display: flex; gap: 0;
-      max-width: 460px; margin: 0 auto 16px;
-      border-radius: 4px; overflow: hidden;
-      box-shadow: 0 2px 20px rgba(0,0,0,.10);
-    }
-    .subscribe-form input[type="email"] {
-      flex: 1; padding: 15px 18px;
-      font-size: 15px; font-family: var(--sans);
-      border: 1px solid #ddd; border-right: none;
-      border-radius: 4px 0 0 4px;
-      outline: none; color: var(--body);
-      background: #fff;
-    }
-    .subscribe-form input[type="email"]:focus { border-color: var(--navy); }
-    .subscribe-form button {
-      padding: 15px 24px;
-      background: var(--navy); color: #fff;
-      border: none; cursor: pointer;
-      font-size: 14px; font-weight: 600; font-family: var(--sans);
-      letter-spacing: .3px;
-      border-radius: 0 4px 4px 0;
-      transition: background .2s;
-      white-space: nowrap;
-    }
-    .subscribe-form button:hover { background: #2d2d50; }
-    .form-note {
-      font-size: 12px; color: #999; text-align: center;
-    }
+/* cta + footer */
+.cta{position:relative;background:var(--ink);color:#fff;padding:144px 0 200px;text-align:center;overflow:hidden}
+.cta .h2{margin-bottom:16px}
+.cta p.lead{color:#bfc2d6;margin-bottom:36px}
+.cta form.signup,.cta .note{margin-left:auto;margin-right:auto}
+.cta .signup{position:relative;z-index:1}
+.cta .traces{height:160px}
+footer{background:var(--navy);color:#8e91ab;padding:48px 0;font-size:13px;line-height:2;text-align:center}
+footer strong{font-family:var(--serif);color:#fff;font-size:17px}
+footer a{color:#cfd1e2;text-decoration:none}
+footer a:hover{color:#fff}
+.social{display:flex;justify-content:center;gap:12px;margin:0 0 24px}
+.social a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;transition:background .25s,transform .25s var(--ease)}
+.social a:hover{background:var(--red);transform:translateY(-2px)}
+.social svg{width:18px;height:18px}
 
-    /* ── SOCIAL PROOF ── */
-    .proof {
-      display: flex; align-items: center; justify-content: center;
-      gap: 24px; margin-top: 48px; flex-wrap: wrap;
-    }
-    .proof-item {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 13px; color: #888;
-    }
-    .proof-icon { color: var(--red); font-size: 16px; }
+/* reveal (only with JS, so nothing is ever stuck hidden) */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .reveal.seen{opacity:1;transform:none}
 
-    /* ── DIVIDER ── */
-    .section-divider {
-      width: 48px; height: 3px; background: var(--red);
-      margin: 0 auto 24px;
-    }
-
-    /* ── HOW IT WORKS ── */
-    .how { padding: 96px 24px; background: #fff; }
-    .how-inner { max-width: 860px; margin: 0 auto; text-align: center; }
-    .section-label {
-      font-size: 11px; font-weight: 700; letter-spacing: 1.8px;
-      text-transform: uppercase; color: var(--red); margin-bottom: 12px;
-    }
-    .section-title {
-      font-family: var(--serif); font-size: clamp(26px, 4vw, 36px);
-      color: var(--navy); margin-bottom: 56px; font-weight: 700;
-    }
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 40px; text-align: left;
-    }
-    .step-num {
-      font-family: var(--serif); font-size: 36px; font-weight: 700;
-      color: #e8e8e0; margin-bottom: 12px; line-height: 1;
-    }
-    .step-title {
-      font-size: 15px; font-weight: 700; color: var(--navy);
-      margin-bottom: 8px;
-    }
-    .step-body { font-size: 14px; color: #777; line-height: 1.65; }
-
-    /* ── WHAT'S INSIDE ── */
-    .inside { padding: 96px 24px; background: var(--light); }
-    .inside-inner { max-width: 860px; margin: 0 auto; }
-    .inside-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 24px; margin-top: 48px;
-    }
-    .inside-card {
-      background: #fff; padding: 28px;
-      border-radius: 4px;
-      border-top: 3px solid var(--red);
-      box-shadow: 0 1px 4px rgba(0,0,0,.06);
-    }
-    .inside-card-topic {
-      font-size: 11px; font-weight: 700; letter-spacing: 1.4px;
-      text-transform: uppercase; color: var(--red); margin-bottom: 10px;
-    }
-    .inside-card-title {
-      font-family: var(--serif); font-size: 15px; font-weight: 700;
-      color: var(--navy); margin-bottom: 10px; line-height: 1.4;
-    }
-    .inside-card-body { font-size: 13px; color: #777; line-height: 1.65; }
-
-    /* ── FOR WHOM ── */
-    .forwhom { padding: 96px 24px; background: var(--navy); }
-    .forwhom-inner { max-width: 700px; margin: 0 auto; text-align: center; }
-    .forwhom .section-label { color: #c0392b; }
-    .forwhom .section-title { color: #fff; margin-bottom: 24px; }
-    .forwhom-body {
-      font-size: 17px; color: #aab; line-height: 1.75;
-      font-family: var(--serif); font-style: italic;
-      margin-bottom: 48px;
-    }
-    .forwhom-tags {
-      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
-    }
-    .tag {
-      padding: 8px 16px; border: 1px solid #334;
-      border-radius: 100px; font-size: 13px; color: #99a;
-      letter-spacing: .3px;
-    }
-
-    /* ── SAMPLE ── */
-    .sample { padding: 96px 24px; background: #fff; }
-    .sample-inner { max-width: 620px; margin: 0 auto; text-align: center; }
-    .email-mockup {
-      margin-top: 48px; border-radius: 6px; overflow: hidden;
-      box-shadow: 0 8px 40px rgba(0,0,0,.12);
-      text-align: left;
-    }
-    .mockup-header {
-      background: var(--navy); padding: 20px 28px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .mockup-logo { font-family: var(--serif); color: #fff; font-size: 17px; font-weight: 700; }
-    .mockup-meta { font-size: 11px; color: #778; }
-    .mockup-bar { background: #f0f0ec; padding: 10px 28px; font-size: 11px; color: #999; letter-spacing: .4px; }
-    .mockup-body { padding: 24px 28px; }
-    .mockup-label { font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--red); margin-bottom: 6px; }
-    .mockup-headline { font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--navy); line-height: 1.4; margin-bottom: 14px; }
-    .mockup-text { font-size: 13px; color: #666; line-height: 1.7; margin-bottom: 10px; }
-    .mockup-impl { font-size: 12px; color: #555; font-style: italic; padding: 8px 12px; border-left: 3px solid var(--red); background: #fff8f7; margin-bottom: 16px; }
-    .mockup-hr { border: none; border-top: 1px solid #eee; margin: 16px 0; }
-    .mockup-action-bar { background: var(--navy); padding: 16px 28px; }
-    .mockup-action-label { font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--red); margin-bottom: 6px; }
-    .mockup-action-text { font-family: var(--serif); font-size: 14px; color: #fff; font-style: italic; line-height: 1.6; }
-
-    /* ── CTA ── */
-    .cta { padding: 96px 24px; background: var(--light); text-align: center; }
-    .cta-inner { max-width: 520px; margin: 0 auto; }
-    .cta .section-title { margin-bottom: 16px; }
-    .cta-sub { font-size: 16px; color: #777; margin-bottom: 36px; line-height: 1.6; }
-
-    /* ── FOLLOW US ── */
-    .follow-us {
-      background: #fff; padding: 48px 24px; text-align: center;
-    }
-    .follow-inner { max-width: 400px; margin: 0 auto; }
-    .follow-us .section-label { margin-bottom: 24px; font-size: 11px; }
-    .social-links {
-      display: flex; justify-content: center; gap: 24px; align-items: center;
-      flex-wrap: wrap;
-    }
-    .social-links a {
-      color: #888; text-decoration: none;
-      font-size: 14px; font-weight: 500;
-      letter-spacing: .3px;
-      transition: color .2s;
-    }
-    .social-links a:hover {
-      color: var(--red);
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      background: var(--navy); padding: 32px 24px; text-align: center;
-    }
-    footer p { font-size: 12px; color: #556; line-height: 1.8; }
-    footer a { color: #778; text-decoration: none; }
-    footer a:hover { color: #aaa; }
-
-    /* ── MOBILE ── */
-    @media (max-width: 600px) {
-      .subscribe-form { flex-direction: column; box-shadow: none; }
-      .subscribe-form input[type="email"] {
-        border-right: 1px solid #ddd;
-        border-radius: 4px; border-bottom: none; border-radius: 4px 4px 0 0;
-      }
-      .subscribe-form button { border-radius: 0 0 4px 4px; padding: 14px; }
-      .nav-links { display: none; }
-      .proof { flex-direction: column; gap: 12px; }
-    }
-  </style>
+@media (max-width:960px){
+  .hero{padding:104px 0 140px}
+  .hero .traces{height:132px}
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .pin{align-items:stretch;padding:80px 0 16px}
+  .how-grid{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:32px;align-items:stretch;height:100%}
+  .how-grid .kicker{display:none}
+  .how-grid .h2{font-size:24px}
+  .steps{display:grid;margin-top:12px}
+  .steps li{grid-area:1/1;opacity:0;padding-bottom:0;transition:none}
+  .steps li.on{opacity:1;transition:opacity .35s var(--ease)}
+  .steps h3{font-size:17px}
+  .steps p{font-size:13px}
+  .field{height:100%}
+  .mail-head{padding:12px 20px}
+  .mail-head b{font-size:16px}
+  .rows{padding:8px 20px 2px}
+  .row{height:24px}
+  .mail .action{padding:12px 20px 14px;margin-top:6px}
+  .mail .action p{font-size:15px}
+  .cell,.cell.wide{grid-column:span 6}
+  .guide,.finding{grid-template-columns:1fr}
+}
+.field.flat .chip{box-shadow:none}
+@media (min-width:961px) and (max-height:760px){
+  .how-grid .h2{font-size:32px}
+  .steps{margin-top:20px}
+  .steps li{padding-bottom:10px}
+  .steps h3{font-size:17px}
+  .steps p{font-size:13px}
+}
+@media (max-width:640px){
+  .links a:not(.nav-cta){display:none}
+  form.signup{flex-direction:column}
+  .signup input{padding:12px 14px}
+  .proof{grid-template-columns:1fr}
+  .cell,.cell.wide{grid-column:1/-1}
+  .finding{padding:28px 20px;gap:32px}
+  .guide{padding:28px}
+  .seizures{gap:4px}
+  .row{grid-template-columns:108px 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .traces path,.word path{stroke-dashoffset:0}
+  .how{height:auto}.pin{position:static;height:auto;padding:96px 0}
+  .steps li{opacity:1;grid-area:auto}
+  .statement span{opacity:1}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <a class="nav-logo" href="#">NeuroDigest</a>
-    <div class="nav-links">
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">NeuroDigest</a>
+    <div class="links">
       <a href="#how">How it works</a>
       <a href="#inside">Topics</a>
       <a href="#sample">Sample</a>
-      <a href="#subscribe">Subscribe</a>
+      <a class="nav-cta" href="#subscribe">Subscribe</a>
     </div>
-  </nav>
+  </div>
+</nav>
 
-  <!-- HERO -->
-  <section class="hero" id="top">
-    <div class="hero-inner">
-      <span class="hero-eyebrow">For Practicing Neurologists</span>
-      <h1>The neurology literature, distilled.</h1>
-      <p class="hero-sub">
-        NeuroDigest delivers a weekly synthesis of what matters in peer-reviewed neurology — written for clinicians, not algorithms. Every Monday morning, in your inbox.
-      </p>
-
-      <form class="subscribe-form" id="subscribe-hero">
-        <input type="email" name="EMAIL" id="hero-email"
-               placeholder="your@email.com" required autocomplete="email">
-        <button type="submit" id="hero-btn">Subscribe — it's free</button>
+<main>
+<section class="hero" id="top">
+  <svg class="traces" id="hero-traces" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">For practicing neurologists</p>
+      <h1>The neurology literature, <span class="word">distilled.<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 14 L70 14 L78 10 L86 16 L94 1 L103 23 L111 9 L119 14 L200 14"/></svg></span></h1>
+      <p class="sub">NeuroDigest delivers a weekly synthesis of what matters in peer-reviewed neurology — written for clinicians, not algorithms. Every Monday morning, in your inbox.</p>
+      <form class="signup" data-note="hero-note">
+        <input type="email" name="EMAIL" aria-label="Email address" placeholder="your@email.com" required autocomplete="email">
+        <button type="submit">Subscribe — it's free</button>
       </form>
-      <p class="form-note" id="hero-note">
-        No spam. Unsubscribe in one click. &nbsp;·&nbsp; Curated by Vincenzo Laterza, MD — Neurologist, Di Venere Hospital, Bari
-      </p>
+      <p class="note" id="hero-note" role="status">No spam. Unsubscribe in one click. · Curated by Vincenzo Laterza, MD — Neurologist, Di Venere Hospital, Bari</p>
+      <ul class="proof">
+        <li><i class="dot" style="--c:var(--stroke)"></i>Delivered every Monday</li>
+        <li><i class="dot" style="--c:var(--genetics)"></i>Top peer-reviewed journals only</li>
+        <li><i class="dot" style="--c:var(--ms)"></i>One actionable takeaway per edition</li>
+        <li><i class="dot" style="--c:#f2c14e"></i>Monthly Guidelines Edition included</li>
+      </ul>
+    </div>
+    <div class="stage3d">
+      <article class="issue" id="issue" aria-label="Excerpt from the 7 December 2026 issue">
+        <div class="issue-head"><b>NeuroDigest</b><span>Monday, 7 December 2026</span></div>
+        <div class="item"><div class="tag-line"><i class="dot" style="--c:var(--stroke)"></i>Stroke</div><p>Infection as a modifiable driver of ischemic stroke</p></div>
+        <div class="item"><div class="tag-line"><i class="dot" style="--c:var(--sleep)"></i>Sleep disorders</div><p>Oveporexton approved for narcolepsy type 1</p></div>
+        <div class="item"><div class="tag-line"><i class="dot" style="--c:var(--als)"></i>ALS</div><p>A single NfL value can mislead</p></div>
+        <div class="action"><small>This week's single action</small><p>Treat infection as a modifiable stroke risk factor</p></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-      <div class="proof">
-        <div class="proof-item">
-          <span class="proof-icon">◆</span>
-          <span>Delivered every Monday</span>
-        </div>
-        <div class="proof-item">
-          <span class="proof-icon">◆</span>
-          <span>Top peer-reviewed journals only</span>
-        </div>
-        <div class="proof-item">
-          <span class="proof-icon">◆</span>
-          <span>One actionable takeaway per edition</span>
-        </div>
-        <div class="proof-item">
-          <span class="proof-icon" style="color:#8b6914">◆</span>
-          <span>Monthly Guidelines Edition included</span>
+<section class="how" id="how">
+  <div class="pin">
+    <div class="wrap how-grid">
+      <div>
+        <p class="kicker">How it works</p>
+        <h2 class="h2">From journal to inbox, every week</h2>
+        <ol class="steps" id="steps">
+          <li class="on"><h3>Journals scanned</h3><p>Every week we scan JAMA Neurology, Lancet Neurology, Annals of Neurology, Stroke, Brain, and the Multiple Sclerosis Journal.</p></li>
+          <li><h3>Clinical review</h3><p>Every abstract is reviewed and clinically framed — grouping findings by theme, surfacing what changes practice, discarding what does not.</p></li>
+          <li><h3>One action extracted</h3><p>Every edition closes with a single sentence: the most practice-relevant takeaway of the week.</p></li>
+          <li><h3>In your inbox Monday</h3><p>A structured email with every source linked. Read in full, or save for later.</p></li>
+        </ol>
+      </div>
+      <div class="field" id="field" aria-label="The 27 articles of the 7 December issue, grouped into seven topics and one email">
+        <div class="counter" id="counter"></div>
+        <div class="mail" id="mail">
+          <div class="mail-head" id="mail-head"><b>NeuroDigest — December 7, 2026</b><span>Monday morning · in your inbox</span></div>
+          <div class="rows" id="rows"></div>
+          <div class="action" id="mail-action"><small>This week's single action</small><p>Treat infection as a modifiable stroke risk factor</p></div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- HOW IT WORKS -->
-  <section class="how" id="how">
-    <div class="how-inner">
-      <p class="section-label">How it works</p>
-      <div class="section-divider"></div>
-      <h2 class="section-title">From journal to inbox, every week</h2>
-      <div class="steps">
+<section class="topics" id="inside">
+  <div class="wrap">
+    <header class="reveal">
+      <p class="kicker">Topics covered every week</p>
+      <h2 class="h2">All of neurology, one briefing</h2>
+    </header>
+    <div class="bento">
+      <article class="cell wide reveal" style="--c:var(--ms)"><div class="tag-line"><i class="dot"></i>Multiple Sclerosis</div><h3>DMTs, biomarkers, and disease monitoring</h3><p>High-efficacy therapy trials, NfL thresholds, MRI protocols — the MS evidence that changes practice.</p></article>
+      <article class="cell wide reveal" style="--c:var(--stroke)"><div class="tag-line"><i class="dot"></i>Stroke</div><h3>Intervention windows, prevention, outcome data</h3><p>Thrombectomy eligibility, anticoagulation in AF, hypertension targets — the decisions that matter at the bedside.</p></article>
+      <article class="cell reveal" style="--c:var(--parkinson)"><div class="tag-line"><i class="dot"></i>Parkinson's Disease</div><h3>Motor and non-motor management updates</h3><p>DBS advances, alpha-synuclein therapeutics, dopaminergic titration — the latest from movement disorder journals.</p></article>
+      <article class="cell reveal" style="--c:var(--epilepsy)"><div class="tag-line"><i class="dot"></i>Epilepsy</div><h3>New ASMs, seizure control, status epilepticus</h3><p>Cenobamate and beyond, drug-resistant epilepsy surgery data, and updated status epilepticus protocols.</p></article>
+      <article class="cell reveal" style="--c:var(--dementia)"><div class="tag-line"><i class="dot"></i>Dementia</div><h3>Biomarkers, anti-amyloid therapies, cognitive decline</h3><p>Lecanemab and donanemab trial updates, plasma p-tau, and monitoring frameworks for early AD.</p></article>
+      <article class="cell reveal" style="--c:var(--headache)"><div class="tag-line"><i class="dot"></i>Headache &amp; Migraine</div><h3>CGRP antagonists, prophylaxis, new trial data</h3><p>Anti-CGRP monoclonals, gepants, ditans — the evidence for acute and preventive migraine therapy.</p></article>
+      <article class="cell reveal" style="--c:var(--als)"><div class="tag-line"><i class="dot"></i>Neuromuscular</div><h3>ALS, CIDP, myasthenia gravis, neuropathies</h3><p>Gene therapies, complement inhibitors, and updated diagnostic criteria across the neuromuscular spectrum.</p></article>
+      <article class="cell reveal" style="--c:var(--oncology)"><div class="tag-line"><i class="dot"></i>Neuro-oncology</div><h3>Glioma, CNS lymphoma, brain metastases</h3><p>IDH-targeted therapies, immunotherapy in CNS tumours, and updated WHO classification implications.</p></article>
+      <article class="cell wide reveal" style="--c:var(--genetics);grid-column:1/-1;min-height:0"><div class="tag-line"><i class="dot"></i>Neurogenetics</div><h3>Gene therapy, rare diseases, variant interpretation</h3><p>ASO therapies, CRISPR advances, and diagnostic yield of whole-genome sequencing in neurological disease.</p></article>
+      <article class="guide reveal">
         <div>
-          <div class="step-num">01</div>
-          <div class="step-title">Journals scanned</div>
-          <p class="step-body">Every week we scan JAMA Neurology, Lancet Neurology, Annals of Neurology, Stroke, Brain, and the Multiple Sclerosis Journal.</p>
+          <small>Monthly Guidelines Edition</small>
+          <h3>Every last Monday of the month — a focused clinical guidelines deep-dive</h3>
+          <p>One specific condition, one edition. Drawn from AAN, EAN, AHA/ASA and ECTRIMS guidelines — synthesised into diagnostic criteria, treatment algorithms, monitoring protocols, and downloadable visual summaries.</p>
         </div>
-        <div>
-          <div class="step-num">02</div>
-          <div class="step-title">Clinical review</div>
-          <p class="step-body">Every abstract is reviewed and clinically framed — grouping findings by theme, surfacing what changes practice, discarding what does not.</p>
-        </div>
-        <div>
-          <div class="step-num">03</div>
-          <div class="step-title">One action extracted</div>
-          <p class="step-body">Every edition closes with a single sentence: the most practice-relevant takeaway of the week.</p>
-        </div>
-        <div>
-          <div class="step-num">04</div>
-          <div class="step-title">In your inbox Monday</div>
-          <p class="step-body">A structured email with every source linked. Read in full, or save for later.</p>
-        </div>
-      </div>
+        <div class="societies"><span>AAN</span><span>EAN</span><span>AHA/ASA</span><span>ECTRIMS</span></div>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- WHAT'S INSIDE -->
-  <section class="inside" id="inside">
-    <div class="inside-inner">
-      <div style="text-align:center">
-        <p class="section-label">Topics covered every week</p>
-        <div class="section-divider"></div>
-        <h2 class="section-title">All of neurology, one briefing</h2>
-      </div>
-      <div class="inside-grid">
-        <div class="inside-card">
-          <div class="inside-card-topic">Multiple Sclerosis</div>
-          <div class="inside-card-title">DMTs, biomarkers, and disease monitoring</div>
-          <p class="inside-card-body">High-efficacy therapy trials, NfL thresholds, MRI protocols — the MS evidence that changes practice.</p>
-        </div>
-        <div class="inside-card">
-          <div class="inside-card-topic">Stroke</div>
-          <div class="inside-card-title">Intervention windows, prevention, outcome data</div>
-          <p class="inside-card-body">Thrombectomy eligibility, anticoagulation in AF, hypertension targets — the decisions that matter at the bedside.</p>
-        </div>
-        <div class="inside-card">
-          <div class="inside-card-topic">Parkinson's Disease</div>
-          <div class="inside-card-title">Motor and non-motor management updates</div>
-          <p class="inside-card-body">DBS advances, alpha-synuclein therapeutics, dopaminergic titration — the latest from movement disorder journals.</p>
-        </div>
-        <div class="inside-card">
-          <div class="inside-card-topic">Epilepsy</div>
-          <div class="inside-card-title">New ASMs, seizure control, status epilepticus</div>
-          <p class="inside-card-body">Cenobamate and beyond, drug-resistant epilepsy surgery data, and updated status epilepticus protocols.</p>
-        </div>
-        <div class="inside-card">
-          <div class="inside-card-topic">Dementia</div>
-          <div class="inside-card-title">Biomarkers, anti-amyloid therapies, cognitive decline</div>
-          <p class="inside-card-body">Lecanemab and donanemab trial updates, plasma p-tau, and monitoring frameworks for early AD.</p>
-        </div>
-        <div class="inside-card">
-          <div class="inside-card-topic">Headache &amp; Migraine</div>
-          <div class="inside-card-title">CGRP antagonists, prophylaxis, new trial data</div>
-          <p class="inside-card-body">Anti-CGRP monoclonals, gepants, ditans — the evidence for acute and preventive migraine therapy.</p>
-        </div>
-        <div class="inside-card">
-          <div class="inside-card-topic">Neuromuscular</div>
-          <div class="inside-card-title">ALS, CIDP, myasthenia gravis, neuropathies</div>
-          <p class="inside-card-body">Gene therapies, complement inhibitors, and updated diagnostic criteria across the neuromuscular spectrum.</p>
-        </div>
-        <div class="inside-card">
-          <div class="inside-card-topic">Neuro-oncology</div>
-          <div class="inside-card-title">Glioma, CNS lymphoma, brain metastases</div>
-          <p class="inside-card-body">IDH-targeted therapies, immunotherapy in CNS tumours, and updated WHO classification implications.</p>
-        </div>
-        <div class="inside-card">
-          <div class="inside-card-topic">Neurogenetics</div>
-          <div class="inside-card-title">Gene therapy, rare diseases, variant interpretation</div>
-          <p class="inside-card-body">ASO therapies, CRISPR advances, and diagnostic yield of whole-genome sequencing in neurological disease.</p>
-        </div>
-
-        <!-- Guidelines Edition callout — full width -->
-        <div style="grid-column:1/-1;background:#fdf8ee;border:1px solid #dfc97a;
-                    border-top:3px solid #8b6914;border-radius:4px;padding:28px 32px">
-
-          <!-- Header row -->
-          <div style="display:flex;align-items:flex-start;gap:20px;margin-bottom:24px;flex-wrap:wrap">
-            <div style="flex:0 0 auto;font-size:28px;line-height:1;margin-top:2px">📋</div>
-            <div style="flex:1;min-width:200px">
-              <div style="font-size:11px;font-weight:700;letter-spacing:1.4px;
-                          text-transform:uppercase;color:#8b6914;margin-bottom:8px">
-                Monthly Guidelines Edition
-              </div>
-              <div style="font-family:Georgia,'Times New Roman',serif;font-size:16px;
-                          font-weight:700;color:#1a1a2e;margin-bottom:8px;line-height:1.35">
-                Every last Monday of the month — a focused clinical guidelines deep-dive
-              </div>
-              <p style="font-size:13px;color:#777;line-height:1.65;margin:0">
-                One specific condition, one edition. Drawn from AAN, EAN, AHA/ASA and ECTRIMS guidelines —
-                synthesised into diagnostic criteria, treatment algorithms, monitoring protocols,
-                and downloadable visual summaries.
-              </p>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
+<section class="who">
+  <div class="wrap">
+    <p class="kicker">Who reads NeuroDigest</p>
+    <h2>Written for those who need to stay current</h2>
+    <p class="statement" id="statement">NeuroDigest is written for consultant neurologists, MS specialists, stroke physicians, and neurologists in training who need to stay current without reading hundreds of pages a week.</p>
+    <div class="pills">
+      <span><i class="dot" style="--c:var(--genetics)"></i>Consultant neurologists</span>
+      <span><i class="dot" style="--c:var(--sleep)"></i>Neurology registrars</span>
+      <span><i class="dot" style="--c:var(--ms)"></i>MS specialists</span>
+      <span><i class="dot" style="--c:var(--stroke)"></i>Stroke physicians</span>
+      <span><i class="dot" style="--c:var(--als)"></i>Rehabilitation medicine</span>
+      <span><i class="dot" style="--c:var(--epilepsy)"></i>Neurologists in training</span>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- FOR WHOM -->
-  <section class="forwhom">
-    <div class="forwhom-inner">
-      <p class="section-label">Who reads NeuroDigest</p>
-      <div class="section-divider" style="background:#c0392b"></div>
-      <h2 class="section-title">Written for those who need to stay current</h2>
-      <p class="forwhom-body">
-        NeuroDigest is written for consultant neurologists, MS specialists, stroke physicians,
-        and neurologists in training who need to stay current without reading hundreds of pages a week.
-      </p>
-      <div class="forwhom-tags">
-        <span class="tag">Consultant neurologists</span>
-        <span class="tag">Neurology registrars</span>
-        <span class="tag">MS specialists</span>
-        <span class="tag">Stroke physicians</span>
-        <span class="tag">Rehabilitation medicine</span>
-        <span class="tag">Neurologists in training</span>
+<section class="sample" id="sample">
+  <div class="wrap">
+    <header class="reveal">
+      <p class="kicker">Sample edition</p>
+      <h2 class="h2">What you'll receive</h2>
+      <p class="lead">Two findings from the 7 December 2026 issue</p>
+    </header>
+
+    <article class="finding reveal" style="--c:var(--epilepsy)">
+      <div>
+        <div class="tag-line"><i class="dot"></i>Epilepsy</div>
+        <h3>One seizure in three never reached the diary</h3>
+        <p>In the UMPIRE study, long-term subscalp EEG recorded 165 electrographic seizures in 17 adults. Only 109 had a matching diary entry. This secondary analysis found no significant link between reporting accuracy and adverse events or quality of life.</p>
+        <p class="take">Reassess reliance on patient seizure diaries for therapy escalation decisions</p>
+        <p class="src">Epilepsia, 2026 · <a href="https://doi.org/10.1002/epi.70638" target="_blank" rel="noopener noreferrer">Read the source</a></p>
       </div>
-    </div>
-  </section>
-
-  <!-- SAMPLE EMAIL MOCKUP -->
-  <section class="sample" id="sample">
-    <div class="sample-inner">
-      <p class="section-label">Sample edition</p>
-      <div class="section-divider"></div>
-      <h2 class="section-title">What you'll receive</h2>
-
-      <div class="email-mockup">
-        <div class="mockup-header">
-          <span class="mockup-logo">NeuroDigest</span>
-          <span class="mockup-meta">Edition #12 · May 5, 2026</span>
-        </div>
-        <div class="mockup-bar">WEEK 19 · 2026 &nbsp;·&nbsp; MS &nbsp;·&nbsp; STROKE &nbsp;·&nbsp; BOTULINUM TOXIN</div>
-        <div class="mockup-body">
-          <div class="mockup-label">Multiple Sclerosis</div>
-          <div class="mockup-headline">Early high-efficacy DMT initiation reduces disability progression independent of relapse activity in RRMS</div>
-          <p class="mockup-text"><strong>EARLY HIGH-EFFICACY THERAPY BLUNTS PIRMA</strong><br>
-          A Latin American cohort showed early high-efficacy DMT exposure significantly reduced the risk of progression independent of relapse and MRI activity versus delayed escalation (Multiple Sclerosis Journal, 2026). These data extend the early-aggressive argument to populations with historically restricted DMT access.</p>
-          <div class="mockup-impl">Consider initiating high-efficacy DMT at diagnosis rather than adopting a defer-and-escalate strategy, even where access barriers exist.</div>
-          <hr class="mockup-hr">
-          <div class="mockup-label">Stroke</div>
-          <div class="mockup-headline">Extended thrombectomy window at 24 hours yields functional outcomes comparable to the 6-hour cohort in selected patients</div>
-          <p class="mockup-text"><strong>LATE-WINDOW THROMBECTOMY OUTCOMES</strong><br>
-          Registry data from 14 European centres confirm that penumbra-guided patient selection at 6–24 hours achieves mRS 0–2 at 90 days in 47% of cases, comparable to the early-window historical benchmark (Stroke, 2026).</p>
-          <div class="mockup-impl">Apply perfusion imaging selection criteria liberally in late-presenting patients — the therapeutic window is a function of tissue viability, not clock time.</div>
-        </div>
-        <div class="mockup-action-bar">
-          <div class="mockup-action-label">This Week's Single Action</div>
-          <div class="mockup-action-text">Discuss early high-efficacy DMT initiation at the next MS MDT — the defer-and-escalate paradigm is no longer supported by current evidence.</div>
-        </div>
+      <div>
+        <div class="seizures" id="seizures" role="img" aria-label="165 seizures: 109 reported in the diary, 56 not reported"></div>
+        <div class="legend"><span><i class="dot" style="--c:var(--epilepsy)"></i>109 in the diary</span><span><i class="ring"></i>56 never reported</span></div>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <!-- BOTTOM CTA -->
-  <section class="cta">
-    <div class="cta-inner">
-      <p class="section-label">Join NeuroDigest</p>
-      <div class="section-divider"></div>
-      <h2 class="section-title">NeuroDigest is currently free.</h2>
-      <p class="cta-sub">Subscribe to receive every Monday edition directly in your inbox.</p>
-      <form class="subscribe-form" id="subscribe-cta">
-        <input type="email" name="EMAIL" id="cta-email"
-               placeholder="your@email.com" required autocomplete="email">
-        <button type="submit" id="cta-btn">Subscribe free</button>
-      </form>
-      <p class="form-note" id="cta-note">Unsubscribe anytime · neurodigest.io</p>
-    </div>
-  </section>
-
-  <!-- FOLLOW US -->
-  <section class="follow-us">
-    <div class="follow-inner">
-      <p class="section-label">Follow us</p>
-      <div class="social-links">
-        <a href="https://www.facebook.com/profile.php?id=61589980587224" target="_blank" rel="noopener noreferrer" title="Facebook">
-          <i class="fab fa-facebook"></i>
-        </a>
-        <a href="https://www.instagram.com/neurodigest_official/" target="_blank" rel="noopener noreferrer" title="Instagram">
-          <i class="fab fa-instagram"></i>
-        </a>
-        <a href="https://x.com/drvincehealth" target="_blank" rel="noopener noreferrer" title="X" style="display:inline-flex;vertical-align:middle">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-          </svg>
-        </a>
+    <article class="finding reveal" style="--c:var(--als)">
+      <div>
+        <div class="tag-line"><i class="dot"></i>ALS</div>
+        <h3>A single NfL value can mislead</h3>
+        <p>Across 2,548 patients from 18 centres, serum neurofilament light chain often moved widely between two consecutive measurements. Repeating the test gave a steadier estimate of each patient's base level.</p>
+        <p class="take">Interpret single NfL values in ALS cautiously and anticipate repeated measurements</p>
+        <p class="src">Annals of Neurology, 2026 · <a href="https://doi.org/10.1002/ana.78410" target="_blank" rel="noopener noreferrer">Read the source</a></p>
       </div>
+      <div>
+        <div class="big"><span data-count="40.2">40.2</span>%</div>
+        <p class="big-cap">of consecutive repeat measurements differed by more than 30%</p>
+        <div class="meter"><span>&gt; 30% change</span><div><i style="--w:40.2%"></i></div><span>40.2%</span></div>
+        <div class="meter"><span>&gt; 50% change</span><div><i style="--w:17.1%"></i></div><span>17.1%</span></div>
+        <div class="meter"><span>&gt; 100% change</span><div><i style="--w:3.2%"></i></div><span>3.2%</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="cta" id="subscribe">
+  <svg class="traces" id="cta-traces" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="wrap reveal">
+    <h2 class="h2">NeuroDigest is currently free.</h2>
+    <p class="lead">Subscribe to receive every Monday edition directly in your inbox.</p>
+    <form class="signup" data-note="cta-note">
+      <input type="email" name="EMAIL" aria-label="Email address" placeholder="your@email.com" required autocomplete="email">
+      <button type="submit">Subscribe free</button>
+    </form>
+    <p class="note" id="cta-note" role="status">Unsubscribe anytime · neurodigest.io</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="social">
+      <a href="https://www.facebook.com/profile.php?id=61589980587224" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      <a href="https://www.instagram.com/neurodigest_official/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a>
+      <a href="https://x.com/drvincehealth" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
     </div>
-  </section>
+    <p><strong>NeuroDigest</strong><br>
+    Curated by Vincenzo Laterza, MD, Neurologist — Di Venere Hospital, Bari, Italy · neurodigest.io<br>
+    <a href="/privacy.html">Privacy</a> · <a href="/unsubscribe.html">Unsubscribe</a> · <a href="mailto:info@neuro-digest.com">Contact</a></p>
+  </div>
+</footer>
 
-  <!-- FOOTER -->
-  <footer>
-    <p>
-      <strong style="color:#889;font-family:Georgia,serif">NeuroDigest</strong><br>
-      Curated by Vincenzo Laterza, MD, Neurologist — Di Venere Hospital, Bari, Italy · neurodigest.io<br>
-      <a href="/privacy.html">Privacy</a> &nbsp;·&nbsp;
-      <a href="/unsubscribe.html">Unsubscribe</a> &nbsp;·&nbsp;
-      <a href="mailto:info@neuro-digest.com">Contact</a>
-    </p>
-  </footer>
-
-  <script>
-    async function handleSubscribe(email, btnEl, noteEl) {
-      btnEl.disabled = true;
-      const origText = btnEl.textContent;
-      btnEl.textContent = 'Subscribing…';
-
-      // Auto-detect timezone silently — no user input needed.
-      // Stored in Supabase so the digest arrives at 14:30 local time.
-      const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Rome';
-
-      try {
-        const r    = await fetch('/api/subscribe', {
-          method:  'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body:    JSON.stringify({ email, timezone }),
-        });
-        const data = await r.json();
-
-        if (r.ok) {
-          if (data.preferences_url) {
-            window.location.href = data.preferences_url;
-          } else {
-            noteEl.textContent = '✓ Check your inbox to confirm your subscription.';
-            noteEl.style.color = '#1a6632';
-            btnEl.closest('form').style.display = 'none';
-          }
-        } else {
-          noteEl.textContent = data.error || 'Something went wrong. Please try again.';
-          noteEl.style.color = '#c0392b';
-          btnEl.disabled  = false;
-          btnEl.textContent = origText;
-        }
-      } catch (err) {
-        noteEl.textContent = 'Network error. Please try again.';
-        noteEl.style.color = '#c0392b';
-        btnEl.disabled  = false;
-        btnEl.textContent = origText;
-      }
-    }
-
-    document.getElementById('subscribe-hero').addEventListener('submit', function(e) {
-      e.preventDefault();
-      handleSubscribe(
-        document.getElementById('hero-email').value,
-        document.getElementById('hero-btn'),
-        document.getElementById('hero-note')
-      );
-    });
-
-    document.getElementById('subscribe-cta').addEventListener('submit', function(e) {
-      e.preventDefault();
-      handleSubscribe(
-        document.getElementById('cta-email').value,
-        document.getElementById('cta-btn'),
-        document.getElementById('cta-note')
-      );
-    });
-  </script>
-
+<script src="/landing.js"></script>
 </body>
 </html>
