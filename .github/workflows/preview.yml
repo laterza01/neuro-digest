@@ -53,3 +53,10 @@ jobs:
           NOTION_TOKEN:         ${{ secrets.NOTION_TOKEN }}
           NOTION_DATABASE_ID:   ${{ secrets.NOTION_DATABASE_ID }}
         run: python preview_send.py
+
+      - name: Alert the owner if anything above failed
+        if: failure()
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM:    ${{ secrets.RESEND_FROM }}
+        run: python check_credit.py --generation-failed

@@ -1,0 +1,30 @@
+name: API Credit Check
+
+on:
+  schedule:
+    - cron: '0 8 * * 5'    # Friday 08:00 UTC: time to top up before Monday
+    - cron: '0 16 * * 0'   # Sunday 16:00 UTC: last check
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Probe the API, email the owner if unusable
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RESEND_API_KEY:    ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM:       ${{ secrets.RESEND_FROM }}
+        run: python check_credit.py

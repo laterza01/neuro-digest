@@ -1710,10 +1710,10 @@ def generate_guidelines_preview(sb, client: anthropic.Anthropic) -> int | None:
 
     already_sent_topics: list[str] = []
     try:
-        log = sb.table("guidelines_log").select("specific_topic").eq("macro_topic", macro).execute()
+        log = sb.table("guidelines_log").select("specific_topic").execute()
         already_sent_topics = [r["specific_topic"] for r in (log.data or [])]
         if already_sent_topics:
-            print(f"  Already sent for {macro}: {', '.join(already_sent_topics)}")
+            print(f"  Already sent: {', '.join(already_sent_topics)}")
     except Exception as e:
         print(f"  Could not fetch guidelines log: {e}")
 
@@ -1925,11 +1925,12 @@ def run(generate_only: bool = False):
     # never a freshly (re)generated one — since this is the content the user
     # actually reviewed and approved.
     approved_digest_id: int | None = None
+    approved_is_guidelines = False
     if not generate_only and not is_last_monday_of_month():
         try:
             rows = (
                 sb.table("digests")
-                  .select("id,approved")
+                  .select("id,approved,subject")
                   .order("sent_at", desc=True)
                   .limit(1)
                   .execute()
@@ -1946,6 +1947,7 @@ def run(generate_only: bool = False):
                     send_approval_reminder(rows.data[0]["id"])
                     return
                 approved_digest_id = rows.data[0]["id"]
+                approved_is_guidelines = (rows.data[0].get("subject") or "").startswith("NeuroDigest Guidelines")
                 print("  ✅ Approved — proceeding with send.")
             else:
                 print("  ❌ No digest found in Supabase — cannot verify approval. Exiting.")
@@ -1955,6 +1957,12 @@ def run(generate_only: bool = False):
             print(f"  BLOCKING SEND TO PREVENT UNAUTHORIZED MAIL.")
             print(f"  Newsletter will NOT be sent. Please investigate.")
             return
+
+    # A Guidelines Edition approved late (any day after its Monday) must still go
+    # through its own sender: the weekly path below would use the wrong template.
+    if approved_is_guidelines:
+        send_guidelines_edition(eligible, sb)
+        return
 
     # ── LAST MONDAY → Guidelines Edition only, no weekly digest ──────────────
     # Same preview/approve flow as the weekly digest: generate-only (06:00 UTC)
